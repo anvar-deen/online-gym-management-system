@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up - Arnold Fitness Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Signup Form Styling */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f4f9;
+    }
+    .auth-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .auth-box {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    .auth-box h2 {
+      color: #ff4500;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .auth-box input, .auth-box select, .auth-box button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .auth-box button {
+      background: #ff4500;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .auth-box button:hover {
+      background: #e63e00;
+    }
+    .form-message {
+      color: #d9534f;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .form-success {
+      color: #28a745;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .auth-box p {
+      text-align: center;
+      font-size: 14px;
+    }
+    .auth-box a {
+      color: #ff4500;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar-container">
+    <nav class="navbar">
+      <div class="logo"><div class="circle">Arnold</div><span class="brand">Fitness Studio</span></div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+      <a href="login.html" class="login-btn">login </a>
+    </nav>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Create Account</h2>
+      <form id="signupForm" autocomplete="off">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <select id="membershipPlan" required>
+          <option value="">Select Membership Plan</option>
+          <option value="Monthly">Monthly</option>
+          <option value="Quarterly">Quarterly</option>
+          <option value="Yearly">Yearly</option>
+        </select>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button type="submit">Sign Up</button>
+      </form>
+      <div id="signupMessage" class="form-message"></div>
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </section>
+
+  <!-- Firebase Signup Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDSmH0vPy-iig3ZP-azLlNpfWXygndKydM",
+      authDomain: "gymmanagementsystem-8d30c.firebaseapp.com",
+      projectId: "gymmanagementsystem-8d30c",
+      storageBucket: "gymmanagementsystem-8d30c.appspot.com",
+      messagingSenderId: "776875595095",
+      appId: "1:776875595095:web:e463b8742dbec4e5b59a12"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('signupMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = ""; msg.className = "form-message";
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const membershipPlan = document.getElementById('membershipPlan').value;
+
+      if (!fullName || !email || !phone || !password || !confirm || !membershipPlan) {
+        msg.textContent = "Please fill all fields.";
+        return;
+      }
+      if (password !== confirm) {
+        msg.textContent = "Passwords do not match.";
+        return;
+      }
+
+      try {
+        const userCred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(userCred.user, { displayName: fullName });
+
+        await setDoc(doc(db, "users", userCred.user.uid), {
+          fullName,
+          email,
+          phone,
+          membershipPlan,
+          joinDate: new Date().toISOString().split("T")[0], // YYYY-MM-DD
+          createdAt: serverTimestamp()
+        });
+
+        msg.className = "form-success";
+        msg.textContent = "Account created successfully! Redirecting to login...";
+        setTimeout(() => window.location.href = "login.html", 1000);
+
+      } catch (err) {
+        console.error(err);
+        const code = err?.code || "";
+        if (code === "auth/email-already-in-use") msg.textContent = "Email already in use.";
+        else if (code === "auth/invalid-email") msg.textContent = "Invalid email.";
+        else if (code === "auth/weak-password") msg.textContent = "Weak password (min 6 chars).";
+        else msg.textContent = err.message || "Sign up failed.";
+      }
+    });
+  </script>
+
+</body>
+</html>

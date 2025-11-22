@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONTACT US</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="circle">Arnold</div>
+        <span class="brand">Fitness Studio</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+      <a href="login.html" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <div class="contact-page">
+    <div class="contact-header">
+      <h1>Contact Us 📞</h1>
+      <p>We’re here to help! Reach out for memberships, inquiries, or personal training advice.</p>
+      <div class="header-shape"></div>
+    </div>
+
+    <div class="contact-form-section">
+      <h2>Send Us a Message 📝</h2>
+      <form class="contact-form" id="contactForm">
+        <input type="text" name="user_name" placeholder="Your Name" required>
+        <input type="email" name="user_email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+        <button type="submit" class="cta-btn">Send Message</button>
+      </form>
+      <div class="form-shape"></div>
+    </div>
+
+    <div class="contact-info-section">
+      <h2>Get in Touch 📍</h2>
+      <p><strong>Address:</strong> 123 link road, Panruti.</p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Email:</strong> support@arnoldfitness.com</p>
+       <!-- 📍 Embedded Google Map -->
+  <div class="map-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3905.974771574484!2d79.55024257487237!3d11.766827288448624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a54af3977f08ef3%3A0x1e6467eb5f801700!2sAFS(Arnold%20FitnesS)!5e0!3m2!1sen!2sin!4v1760618251305!5m2!1sen!2sin"
+      width="100%" 
+      height="350" 
+      style="border:0; border-radius:12px;"
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+      <div class="info-shape"></div>
+    </div>
+
+    <div class="contact-social">
+      <h2>Follow Us on Social Media 🌐</h2>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/people/Arnold-Fitness-Gym/100064228020511/"><img src="images/facebook.jpg" alt="Facebook"></a>
+        <a href="https://www.instagram.com/panruti_arnold_fitness/"><img src="images/instagram.jpg" alt="Instagram"></a>
+        <a href="https://www.youtube.com/watch?v=o9zCgPtsups&t=205s"><img src="images/youtube.jpg" alt="YouTube"></a>
+      </div>
+      <div class="social-shape"></div>
+    </div>
+
+    <div class="contact-cta">
+      <h2>Ready to Start Your Fitness Journey? 💪</h2>
+      <a href="signup.html"><button class="cta-btn">Join Our Gym Today</button></a>
+      <div class="cta-shape"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <h2>Arnold Fitness Studio</h2>
+    <p class="about-footer">
+      At Arnold Fitness Studio, we focus on strength, discipline, and lifestyle transformation. 
+      Our mission is to empower you with world-class training, tailored diet plans, and a community that motivates you every step of the way.
+    </p>
+    <div class="footer-sections">
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="home.html">Home</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="about.html">About Us</a>
+      </div>
+      <div class="footer-services">
+        <h3>Our Services</h3>
+        <p>💪 Personal Training</p>
+        <p>🥗 Nutrition Guidance</p>
+        <p>🏋️ Group Classes</p>
+        <p>🧘 Yoga & Meditation</p>
+        <p>⚡ Transformation Programs</p>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact Us</h3>
+        <p>📍 123 Indira Gandhi Rd, Kamaraj Nagar, Panruti.</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ support@arnoldfitness.com</p>
+      </div>
+    </div>
+    <p class="copy">© 2025 Arnold Fitness Studio. All Rights Reserved.</p>
+  </div>
+
+  <!-- EmailJS Integration -->
+  <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      emailjs.init("VyS46sRNjA6NWkscI"); // Replace with your EmailJS public key
+    })();
+
+    document.getElementById("contactForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      emailjs.sendForm("service_sunwkn7", "template_4pqfq0o", this)
+        .then(function() {
+          alert("Message sent successfully!");
+          document.getElementById("contactForm").reset();
+        }, function(error) {
+          alert("Failed to send message: " + JSON.stringify(error));
+        });
+    });
+  </script>
+</body>
+</html>

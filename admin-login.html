@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Arnold Fitness Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="circle">Arnold</div>
+        <span class="brand">Fitness Studio</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+      <a href="login.html" class="login-btn">User Login</a>
+    </nav>
+  </header>
+
+  <!-- Admin Login Form -->
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Admin Login</h2>
+      <form id="adminLoginForm">
+      <input type="email" id="email" placeholder="Admin Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button id="loginBtn">Login</button>
+      <p id="message" style="color:red;"></p>
+      <p>Go back to <a href="login.html">User Login</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Firebase Admin Login Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_odx0_2OCjS6tJBP7FqmXnq7Dlt2Z6hE",
+      authDomain: "gym-management-system-e4da5.firebaseapp.com",
+      projectId: "gym-management-system-e4da5",
+      storageBucket: "gym-management-system-e4da5.appspot.com",
+      messagingSenderId: "182206293965",
+      appId: "1:182206293965:web:254bec484a0607743e0684"
+    };
+
+    const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("adminLoginForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); // Prevent page reload on submit
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+
+        signInWithEmailAndPassword(auth, email, password)
+          .then((userCredential) => {
+            message.style.color = "green";
+            message.textContent = "Login successful!";
+            setTimeout(() => {
+              window.location.href = "admin-panel.html"; // redirect after success
+            }, 500);
+          })
+          .catch((error) => {
+            message.style.color = "red";
+            message.textContent = "Invalid email or password!";
+            console.error(error);
+          });
+      });
+    ;
+  </script>
+
+</body>
+</html>
+

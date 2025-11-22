@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Trainer - Arnold Fitness Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin-panel.css" />
+  <style>
+    .form-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+      color: #ff4500;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff4500;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #e63e00;
+    }
+
+    .success-message {
+      text-align: center;
+      color: green;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body class="admin-dashboard">
+
+  <!-- Navbar -->
+  <header class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="circle">Arnold</div>
+        <span class="brand">Fitness Studio</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="admin-panel.html">Dashboard</a></li>
+        <li><a href="manage-members.html">Members</a></li>
+        <li><a href="manage-trainers.html">Trainers</a></li>
+      </ul>
+      <a href="admin-login.html" class="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h2>Add New Trainer</h2>
+    <form id="trainerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="specialization">Specialization</label>
+        <select id="specialization" name="specialization" required>
+          <option value="">Select specialization</option>
+          <option value="Strength Training">Strength Training</option>
+          <option value="Yoga">Yoga</option>
+          <option value="Cardio">Cardio</option>
+          <option value="Nutrition">Nutrition</option>
+          <option value="CrossFit">CrossFit</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="trainerImage">Trainer Image</label>
+        <input type="file" id="trainerImage" accept="image/*" required />
+      </div>
+
+      <button type="submit" class="submit-btn">Add Trainer</button>
+    </form>
+    <p id="successMsg" class="success-message"></p>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_odx0_2OCjS6tJBP7FqmXnq7Dlt2Z6hE",
+      authDomain: "gym-management-system-e4da5.firebaseapp.com",
+      projectId: "gym-management-system-e4da5",
+      storageBucket: "gym-management-system-e4da5.appspot.com",
+      messagingSenderId: "182206293965",
+      appId: "1:182206293965:web:254bec484a0607743e0684"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("trainerForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const phone = form.phone.value.trim();
+      const specialization = form.specialization.value;
+      const file = document.getElementById("trainerImage").files[0];
+
+      if (!file) {
+        alert("Please select an image!");
+        return;
+      }
+
+      // Convert image to Base64
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const imageBase64 = reader.result;
+
+        try {
+          await addDoc(collection(db, "trainers"), {
+            name,
+            email,
+            phone,
+            specialization,
+            imageBase64,
+            createdAt: new Date()
+          });
+
+          successMsg.textContent = "✅ Trainer added successfully!";
+          form.reset();
+
+          // Redirect to manage trainers page
+          setTimeout(() => {
+            window.location.href = "manage-trainers.html";
+          }, 1500);
+        } catch (error) {
+          console.error("Error adding trainer:", error);
+          successMsg.textContent = "❌ Failed to add trainer. Try again.";
+          successMsg.style.color = "red";
+        }
+      };
+
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Arnold Fitness Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar-container">
+    <nav class="navbar">
+      <div class="logo">
+        <div class="circle">Arnold</div>
+        <span class="brand">Fitness Studio</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+      <a href="signup.html" class="login-btn">Sign Up</a>
+    </nav>
+  </header>
+
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Welcome Back</h2>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+      </form>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+       apiKey: "AIzaSyDSmH0vPy-iig3ZP-azLlNpfWXygndKydM",
+      authDomain: "gymmanagementsystem-8d30c.firebaseapp.com",
+      projectId: "gymmanagementsystem-8d30c",
+      storageBucket: "gymmanagementsystem-8d30c.appspot.com",
+      messagingSenderId: "776875595095",
+      appId: "1:776875595095:web:e463b8742dbec4e5b59a12"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginForm = document.getElementById("loginForm");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = "customer-dashboard.html";
+      } catch (error) {
+        alert("Login failed: " + error.message);
+      }
+    });
+  </script>
+
+</body>
+</html>
